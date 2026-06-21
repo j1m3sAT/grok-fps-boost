@@ -1,0 +1,38 @@
+package com.grok.fpsboost;
+
+import net.minecraft.client.MinecraftClient;
+
+public class FPSOptimizer {
+    private int currentRenderDistance = 8;
+    private long lastCheck = 0;
+    private int frameCounter = 0;
+
+    public void optimize(MinecraftClient client) {
+        long now = System.currentTimeMillis();
+        if (now - lastCheck < 800) {
+            frameCounter++;
+            return;
+        }
+
+        double currentFPS = frameCounter * 1.25; // rough estimation
+        frameCounter = 0;
+        lastCheck = now;
+
+        int target = GrokFPSConfig.targetFPS;
+
+        // Dynamic Render Distance
+        if (currentFPS < target - 8 && currentRenderDistance > GrokFPSConfig.minRenderDistance) {
+            currentRenderDistance = Math.max(GrokFPSConfig.minRenderDistance, currentRenderDistance - 1);
+            client.options.getViewDistance().setValue(currentRenderDistance);
+        } 
+        else if (currentFPS > target + 15 && currentRenderDistance < GrokFPSConfig.maxRenderDistance) {
+            currentRenderDistance = Math.min(GrokFPSConfig.maxRenderDistance, currentRenderDistance + 1);
+            client.options.getViewDistance().setValue(currentRenderDistance);
+        }
+
+        // Simulation Distance (entity ticking)
+        if (GrokFPSConfig.dynamicEntities && currentFPS < 35) {
+            client.options.getSimulationDistance().setValue(Math.max(4, currentRenderDistance - 3));
+        }
+    }
+}

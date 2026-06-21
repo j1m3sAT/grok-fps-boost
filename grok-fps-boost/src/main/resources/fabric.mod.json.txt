@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "grok-fps-boost",
+  "version": "${version}",
+  "name": "Grok FPS Boost",
+  "description": "Mod ringan untuk meningkatkan FPS di laptop low-end",
+  "authors": ["Grok"],
+  "contact": {
+    "homepage": "https://x.ai"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.grok.fpsboost.GrokFPSBoost"]
+  },
+  "mixins": ["grok-fps-boost.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,27 @@
+package com.grok.fpsboost;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+
+public class GrokFPSBoost implements ClientModInitializer {
+    public static final String MOD_ID = "grok-fps-boost";
+    private static FPSOptimizer optimizer;
+
+    @Override
+    public void onInitializeClient() {
+        GrokFPSConfig.load();
+        optimizer = new FPSOptimizer();
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.world != null) {
+                optimizer.optimize(client);
+            }
+        });
+
+        System.out.println("§a[Grok FPS Boost] Mod berhasil dimuat! Optimized for laptop.");
+    }
+
+    public static FPSOptimizer getOptimizer() {
+        return optimizer;
+    }
+}

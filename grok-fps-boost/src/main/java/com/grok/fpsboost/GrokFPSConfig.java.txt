@@ -1,0 +1,43 @@
+package com.grok.fpsboost;
+
+import net.fabricmc.loader.api.FabricLoader;
+import java.io.*;
+import java.util.Properties;
+
+public class GrokFPSConfig {
+    public static int targetFPS = 45;
+    public static int maxRenderDistance = 12;
+    public static int minRenderDistance = 4;
+    public static boolean aggressiveCulling = true;
+    public static boolean dynamicEntities = true;
+
+    private static final File CONFIG_FILE = FabricLoader.getInstance()
+            .getConfigDir().resolve("grok-fps-boost.properties").toFile();
+
+    public static void load() {
+        if (CONFIG_FILE.exists()) {
+            try (FileReader reader = new FileReader(CONFIG_FILE)) {
+                Properties props = new Properties();
+                props.load(reader);
+                targetFPS = Integer.parseInt(props.getProperty("targetFPS", "45"));
+                maxRenderDistance = Integer.parseInt(props.getProperty("maxRenderDistance", "12"));
+                minRenderDistance = Integer.parseInt(props.getProperty("minRenderDistance", "4"));
+                aggressiveCulling = Boolean.parseBoolean(props.getProperty("aggressiveCulling", "true"));
+                dynamicEntities = Boolean.parseBoolean(props.getProperty("dynamicEntities", "true"));
+            } catch (Exception e) { e.printStackTrace(); }
+        }
+        save();
+    }
+
+    public static void save() {
+        try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
+            Properties props = new Properties();
+            props.setProperty("targetFPS", String.valueOf(targetFPS));
+            props.setProperty("maxRenderDistance", String.valueOf(maxRenderDistance));
+            props.setProperty("minRenderDistance", String.valueOf(minRenderDistance));
+            props.setProperty("aggressiveCulling", String.valueOf(aggressiveCulling));
+            props.setProperty("dynamicEntities", String.valueOf(dynamicEntities));
+            props.store(writer, "Grok FPS Boost Configuration");
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+}
